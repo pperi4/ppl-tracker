@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PPL Tracker</title>
+<meta name="theme-color" content="#0e1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="PPL">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+  :root {
+    --bg: #0e1116;
+    --surface: #171b22;
+    --surface-2: #1e242d;
+    --border: #2a323d;
+    --text: #e6e9ee;
+    --muted: #8b95a3;
+    --accent: #ff5722;
+    --accent-soft: #ff572220;
+    --green: #2ecc71;
+    --green-soft: #2ecc7120;
+    --radius: 14px;
+    --maxw: 640px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    padding-bottom: 80px;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: linear-gradient(180deg, var(--bg) 70%, transparent);
+    padding: 18px 0 8px;
+    backdrop-filter: blur(6px);
+  }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.4px; }
+  h1 .dot { color: var(--accent); }
+  .date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+  .tabs {
+    display: flex; gap: 6px; margin-top: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 5px;
+  }
+  .tab {
+    flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; color: var(--muted);
+    cursor: pointer; border: none; background: transparent; transition: all .15s ease;
+  }
+  .tab.active { background: var(--accent); color: #fff; }
+  .tab:not(.active):active { background: var(--surface-2); }
+
+  .day-head { margin: 20px 0 4px; }
+  .day-head h2 { margin: 0; font-size: 19px; }
+  .day-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 14px 8px; margin-top: 14px;
+  }
+  .ex-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .ex-name { font-size: 16px; font-weight: 700; margin: 0; }
+  .ex-target {
+    flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .ex-note { color: var(--muted); font-size: 12.5px; margin: 6px 0 4px; }
+  .last {
+    font-size: 12px; color: var(--muted); margin: 8px 0 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .last b { color: var(--text); font-weight: 600; }
+  .last .badge { font-size: 10px; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; letter-spacing: .5px; }
+
+  .sets { margin-top: 8px; }
+  .set-row {
+    display: grid; grid-template-columns: 30px 1fr 1fr 38px; gap: 8px; align-items: center;
+    padding: 6px 0; border-top: 1px solid var(--border);
+  }
+  .set-row:first-child { border-top: none; }
+  .set-num { color: var(--muted); font-size: 13px; font-weight: 600; text-align: center; }
+  .set-row input {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 9px; padding: 9px 8px; font-size: 15px; text-align: center;
+    -moz-appearance: textfield;
+  }
+  .set-row input::-webkit-outer-spin-button, .set-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .set-row input:focus { outline: none; border-color: var(--accent); }
+  .set-row input::placeholder { color: #4a5360; }
+  .check {
+    width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface-2); cursor: pointer; font-size: 16px; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; transition: all .12s ease;
+  }
+  .check.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .col-labels { display: grid; grid-template-columns: 30px 1fr 1fr 38px; gap: 8px; padding: 0 0 2px; }
+  .col-labels span { font-size: 10.5px; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .8px; }
+
+  .save-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+    background: linear-gradient(0deg, var(--bg) 60%, transparent);
+    padding: 12px 16px 18px;
+  }
+  .save-bar .inner { max-width: var(--maxw); margin: 0 auto; display: flex; gap: 10px; }
+  .btn {
+    flex: 1; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: transform .08s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); flex: 0 0 auto; padding: 14px 18px; }
+
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--green); color: #fff; padding: 11px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 40;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* History */
+  .hist-empty { text-align: center; color: var(--muted); padding: 50px 20px; font-size: 14px; }
+  .hist-day { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
+  .hist-day .hd { display: flex; justify-content: space-between; align-items: center; }
+  .hist-day .hd .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .tag-push { background: #e74c3c20; color: #e74c3c; }
+  .tag-pull { background: #3498db20; color: #3498db; }
+  .tag-legs { background: #9b59b620; color: #9b59b6; }
+  .hist-day .hdate { color: var(--muted); font-size: 13px; }
+  .hist-ex { font-size: 13.5px; padding: 7px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; }
+  .hist-ex:first-of-type { margin-top: 8px; }
+  .hist-ex .hn { color: var(--text); }
+  .hist-ex .hs { color: var(--muted); text-align: right; }
+  .del-btn { background: none; border: none; color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; margin-top: 10px; }
+
+  .hint { color: var(--muted); font-size: 12px; text-align: center; margin: 16px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="title-row">
+      <h1>PPL<span class="dot">.</span> Tracker</h1>
+      <span class="date" id="today"></span>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-view="push">Push</button>
+      <button class="tab" data-view="pull">Pull</button>
+      <button class="tab" data-view="legs">Legs</button>
+      <button class="tab" data-view="history">History</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<div class="save-bar" id="saveBar">
+  <div class="inner">
+    <button class="btn btn-ghost" id="clearBtn">Reset</button>
+    <button class="btn btn-primary" id="saveBtn">Finish &amp; Save Workout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   PPL PROGRAM  — Intermediate · Strength + Size · Full Gym
+   3 days/week. Lead with a heavy compound (low reps, build
+   strength), then hypertrophy accessories (higher reps, size).
+   ============================================================ */
+const PROGRAM = {
+  push: {
+    name: "Push Day",
+    sub: "Chest · Shoulders · Triceps",
+    exercises: [
+      { name: "Barbell Bench Press",        sets: 4, reps: "5–6",   note: "Your main strength lift. Rest 3 min. Add ~5 lbs when you hit 6 clean reps on all sets." },
+      { name: "Standing Overhead Press",    sets: 3, reps: "6–8",   note: "Strict, no leg drive. Brace your core hard." },
+      { name: "Incline Dumbbell Press",     sets: 3, reps: "8–10",  note: "Upper chest. 30–45° bench, controlled lowering." },
+      { name: "Cable Lateral Raise",        sets: 3, reps: "12–15", note: "Light weight, slow tempo, no swinging. Side-delt isolation." },
+      { name: "Cable Tricep Pushdown",      sets: 3, reps: "10–12", note: "Full lockout each rep, keep elbows pinned." },
+      { name: "Overhead Tricep Extension",  sets: 3, reps: "12–15", note: "Deep stretch at the bottom — long head of the triceps." }
+    ]
+  },
+  pull: {
+    name: "Pull Day",
+    sub: "Back · Biceps · Rear Delts",
+    exercises: [
+      { name: "Deadlift",            sets: 3, reps: "4–5",   note: "Heavy strength work. Reset each rep, neutral spine. Rest 3 min." },
+      { name: "Weighted Pull-Up",    sets: 3, reps: "6–10",  note: "Full hang to chin over bar. Use lat pulldown if needed." },
+      { name: "Barbell Row",         sets: 3, reps: "6–8",   note: "Pull to lower chest/upper belly, squeeze the back." },
+      { name: "Seated Cable Row",    sets: 3, reps: "10–12", note: "Neutral grip, drive elbows back, full stretch forward." },
+      { name: "Face Pull",           sets: 3, reps: "15–20", note: "Rear delts + upper back. Pull to forehead, externally rotate." },
+      { name: "Incline Dumbbell Curl", sets: 3, reps: "8–12", note: "Biceps stretch on incline bench. No swinging." },
+      { name: "Hammer Curl",         sets: 3, reps: "10–12", note: "Brachialis + forearms. Neutral grip throughout." }
+    ]
+  },
+  legs: {
+    name: "Leg Day",
+    sub: "Quads · Hamstrings · Glutes · Calves",
+    exercises: [
+      { name: "Barbell Back Squat",  sets: 4, reps: "5–6",   note: "Main lower-body strength lift. Depth + control. Rest 3 min." },
+      { name: "Romanian Deadlift",   sets: 3, reps: "8–10",  note: "Hamstring/glute hinge. Feel the stretch, soft knees." },
+      { name: "Leg Press",           sets: 3, reps: "10–12", note: "Quad volume. Full range, don't lock out hard at top." },
+      { name: "Seated Leg Curl",     sets: 3, reps: "10–12", note: "Hamstring isolation. Squeeze at full contraction." },
+      { name: "Leg Extension",       sets: 3, reps: "12–15", note: "Quad isolation. Pause + squeeze at the top." },
+      { name: "Standing Calf Raise", sets: 4, reps: "12–15", note: "Full stretch at the bottom, big squeeze at the top. No bouncing." }
+    ]
+  }
+};
+
+const STORAGE_KEY = "ppl_tracker_logs_v1";
+const DRAFT_KEY = "ppl_tracker_draft_v1";
+
+/* ---------- storage helpers ---------- */
+function loadLogs() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveLogs(logs) { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); }
+function loadDraft() {
+  try { return JSON.parse(localStorage.getItem(DRAFT_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveDraft(d) { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); }
+
+/* find the most recent saved session for a given day, return map of exercise -> best set text */
+function lastSessionFor(dayKey) {
+  const logs = loadLogs().filter(l => l.day === dayKey);
+  if (!logs.length) return null;
+  logs.sort((a, b) => b.ts - a.ts);
+  return logs[0];
+}
+
+/* ---------- state ---------- */
+let currentView = "push";
+let draft = loadDraft(); // { push: { "Barbell Bench Press": [ {w, r, done}, ... ] }, ... }
+
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
+/* ---------- render ---------- */
+const main = document.getElementById("main");
+
+function ensureDraft(dayKey) {
+  if (!draft[dayKey]) draft[dayKey] = {};
+  PROGRAM[dayKey].exercises.forEach(ex => {
+    if (!draft[dayKey][ex.name] || draft[dayKey][ex.name].length !== ex.sets) {
+      const existing = draft[dayKey][ex.name] || [];
+      draft[dayKey][ex.name] = Array.from({ length: ex.sets }, (_, i) =>
+        existing[i] || { w: "", r: "", done: false });
+    }
+  });
+}
+
+function renderDay(dayKey) {
+  ensureDraft(dayKey);
+  const day = PROGRAM[dayKey];
+  const last = lastSessionFor(dayKey);
+
+  let html = `<div class="day-head"><h2>${day.name}</h2><p>${day.sub}</p></div>`;
+
+  day.exercises.forEach(ex => {
+    const sets = draft[dayKey][ex.name];
+    let lastTxt = "";
+    if (last && last.exercises[ex.name]) {
+      const ls = last.exercises[ex.name].filter(s => s.w !== "" || s.r !== "");
+      if (ls.length) {
+        lastTxt = ls.map(s => `${s.w || "–"}×${s.r || "–"}`).join("  ");
+      }
+    }
+
+    html += `<div class="card" data-ex="${encodeURIComponent(ex.name)}">
+      <div class="ex-head">
+        <p class="ex-name">${ex.name}</p>
+        <span class="ex-target">${ex.sets} × ${ex.reps}</span>
+      </div>
+      <p class="ex-note">${ex.note}</p>`;
+
+    if (lastTxt) {
+      html += `<div class="last"><span class="badge">LAST · ${fmtDate(last.ts)}</span> <b>${lastTxt}</b></div>`;
+    }
+
+    html += `<div class="sets">
+      <div class="col-labels"><span>Set</span><span>Weight</span><span>Reps</span><span></span></div>`;
+
+    sets.forEach((s, i) => {
+      html += `<div class="set-row">
+        <div class="set-num">${i + 1}</div>
+        <input type="number" inputmode="decimal" placeholder="lbs" value="${s.w}" data-day="${dayKey}" data-ex="${encodeURIComponent(ex.name)}" data-i="${i}" data-f="w">
+        <input type="number" inputmode="numeric" placeholder="${ex.reps}" value="${s.r}" data-day="${dayKey}" data-ex="${encodeURIComponent(ex.name)}" data-i="${i}" data-f="r">
+        <button class="check ${s.done ? "done" : ""}" data-day="${dayKey}" data-ex="${encodeURIComponent(ex.name)}" data-i="${i}" data-f="done">${s.done ? "✓" : ""}</button>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  main.innerHTML = html;
+}
+
+function renderHistory() {
+  const logs = loadLogs().sort((a, b) => b.ts - a.ts);
+  if (!logs.length) {
+    main.innerHTML = `<div class="hist-empty">No workouts logged yet.<br>Finish a session and hit <b>Save</b> to see it here.</div>`;
+    return;
+  }
+  let html = `<div class="day-head"><h2>History</h2><p>${logs.length} session${logs.length > 1 ? "s" : ""} logged</p></div>`;
+  logs.forEach(log => {
+    const tagClass = "tag-" + log.day;
+    html += `<div class="hist-day">
+      <div class="hd">
+        <span class="tag ${tagClass}">${PROGRAM[log.day].name}</span>
+        <span class="hdate">${fmtDate(log.ts)}</span>
+      </div>`;
+    Object.keys(log.exercises).forEach(name => {
+      const done = log.exercises[name].filter(s => s.w !== "" || s.r !== "");
+      if (!done.length) return;
+      const summary = done.map(s => `${s.w || "–"}×${s.r || "–"}`).join("  ");
+      html += `<div class="hist-ex"><span class="hn">${name}</span><span class="hs">${summary}</span></div>`;
+    });
+    html += `<button class="del-btn" data-del="${log.ts}">Delete this session</button></div>`;
+  });
+  main.innerHTML = html;
+}
+
+function render() {
+  document.getElementById("saveBar").style.display = currentView === "history" ? "none" : "block";
+  if (currentView === "history") renderHistory();
+  else renderDay(currentView);
+}
+
+/* ---------- events ---------- */
+document.getElementById("tabs").addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (!tab) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  tab.classList.add("active");
+  currentView = tab.dataset.view;
+  render();
+});
+
+main.addEventListener("input", e => {
+  const el = e.target;
+  if (el.tagName !== "INPUT") return;
+  const { day, ex, i, f } = el.dataset;
+  const name = decodeURIComponent(ex);
+  draft[day][name][+i][f] = el.value;
+  saveDraft(draft);
+});
+
+main.addEventListener("click", e => {
+  const btn = e.target.closest(".check");
+  if (btn) {
+    const { day, ex, i } = btn.dataset;
+    const name = decodeURIComponent(ex);
+    const s = draft[day][name][+i];
+    s.done = !s.done;
+    btn.classList.toggle("done", s.done);
+    btn.textContent = s.done ? "✓" : "";
+    saveDraft(draft);
+    return;
+  }
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    if (confirm("Delete this saved session? This can't be undone.")) {
+      const ts = +del.dataset.del;
+      saveLogs(loadLogs().filter(l => l.ts !== ts));
+      renderHistory();
+    }
+  }
+});
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  const dayKey = currentView;
+  const exData = draft[dayKey] || {};
+  const hasData = Object.values(exData).some(sets =>
+    sets.some(s => s.w !== "" || s.r !== ""));
+  if (!hasData) { toast("Log at least one set first", true); return; }
+
+  const logs = loadLogs();
+  logs.push({
+    ts: Date.now(),
+    day: dayKey,
+    exercises: JSON.parse(JSON.stringify(exData))
+  });
+  saveLogs(logs);
+
+  // clear this day's draft
+  delete draft[dayKey];
+  saveDraft(draft);
+  ensureDraft(dayKey);
+  render();
+  toast(PROGRAM[dayKey].name + " saved 💪");
+});
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (confirm("Clear all inputs on this " + PROGRAM[currentView].name + "? (Saved history is kept.)")) {
+    delete draft[currentView];
+    saveDraft(draft);
+    ensureDraft(currentView);
+    render();
+  }
+});
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg, warn) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.background = warn ? "#e67e22" : "var(--green)";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------- init ---------- */
+function updateDate() {
+  document.getElementById("today").textContent =
+    new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+}
+// keep the date current if the page is left open and reopened later
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { updateDate(); render(); }
+});
+window.addEventListener("focus", updateDate);
+updateDate();
+render();
+</script>
+</body>
+</html>
